@@ -1,0 +1,34 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "shell",
+            "label": "Kompiluj CPLEX (MSVC)",
+            "command": "cl.exe",
+            "args": [
+                "/EHsc",
+                "/MD",
+                "/I", "C:\\Program Files\\IBM\\ILOG\\CPLEX_Studio_Community2212\\cplex\\include",
+                "/I", "C:\\Program Files\\IBM\\ILOG\\CPLEX_Studio_Community2212\\concert\\include",
+                "${file}",
+                "/link",
+                "/LIBPATH:C:\\Program Files\\IBM\\ILOG\\CPLEX_Studio_Community2212\\cplex\\lib\\x64_windows_msvc14\\stat_mda",
+                "/LIBPATH:C:\\Program Files\\IBM\\ILOG\\CPLEX_Studio_Community2212\\concert\\lib\\x64_windows_msvc14\\stat_mda",
+                "cplex2212.lib",
+                "ilocplex.lib",
+                "concert.lib"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$msCompile"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Kompilator MSVC z bibliotekami CPLEX 22.1.2"
+        }
+    ]
+}
